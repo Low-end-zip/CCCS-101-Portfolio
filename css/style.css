@@ -1,0 +1,73 @@
+/* ===== 0. Design tokens ===== */
+:root {
+  --color-primary: #0b5d63;
+  --color-primary-dark: #07434a;
+  --color-bg: #f7f9f9;
+  --color-surface: #ffffff;
+  --color-text: #1b2a2c;
+  --color-muted: #4a5f62;
+  --color-border: #c9d8d9;
+  --radius: 8px;
+  --space: 1rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* ===== 1. Reset and base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); line-height: 1.6; color: var(--color-text); background: var(--color-bg); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; }
+a { color: var(--color-primary); }
+/* ===== 2. Skip link and focus ===== */
+.skip-link { position: absolute; left: 0.5rem; top: -4rem; background: var(--color-primary-dark); color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.skip-link:focus { top: 0.5rem; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary-dark); outline-offset: 2px; }
+/* ===== 3. Header and navigation ===== */
+header { background: var(--color-primary); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); padding: 0.75rem 1.5rem; }
+.logo { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; }
+nav a { display: block; color: #fff; padding: 0.4rem 0.8rem; border-radius: var(--radius); text-decoration: none; transition: background 0.2s; }
+nav a:hover, nav a.active { background: var(--color-primary-dark); }
+nav a:focus-visible, .logo:focus-visible { outline-color: #fff; }
+/* ===== 4. Layout ===== */
+main { max-width: 64rem; margin: 0 auto; padding: 1.5rem; }
+section, aside { margin-bottom: 2rem; }
+.hero { background: var(--color-surface); border-left: 6px solid var(--color-primary); padding: 1.5rem; border-radius: var(--radius); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space); min-width: 0; transition: transform 0.2s; }
+.card:hover { transform: translateY(-2px); }
+aside { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space); }
+footer { text-align: center; padding: 1.5rem; background: var(--color-primary-dark); color: #fff; }
+/* ===== 5. Artifacts, code, tables, reflections ===== */
+.artifact-meta { color: var(--color-muted); font-size: 0.9rem; font-style: italic; }
+figure { margin: 0 0 1rem; }
+figcaption { color: var(--color-muted); font-size: 0.9rem; }
+pre { background: #10282b; color: #e8f4f4; padding: var(--space); border-radius: var(--radius); overflow-x: auto; }
+code { font-family: ui-monospace, Consolas, monospace; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--color-surface); }
+caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
+th, td { border: 1px solid var(--color-border); padding: 0.6rem; text-align: left; }
+thead th { background: var(--color-primary); color: #fff; }
+.reflection { background: var(--color-surface); border-left: 6px solid var(--color-primary); padding: var(--space); border-radius: var(--radius); }
+/* ===== 6. About and Contact ===== */
+.profile { display: flex; gap: 1.5rem; align-items: flex-start; }
+.profile img { border-radius: 50%; flex-shrink: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.5rem; }
+form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 32rem; }
+input, textarea { padding: 0.6rem; border: 2px solid var(--color-muted); border-radius: var(--radius); font: inherit; }
+input:focus, textarea:focus { outline: 3px solid var(--color-primary); border-color: var(--color-primary-dark); }
+button { padding: 0.7rem 1.2rem; background: var(--color-primary); color: #fff; border: 0; border-radius: var(--radius); font: inherit; cursor: pointer; transition: background 0.2s; }
+button:hover { background: var(--color-primary-dark); }
+/* ===== 7. Phone layout ===== */
+@media (max-width: 600px) {
+  header { flex-direction: column; align-items: flex-start; }
+  main { padding: 1rem; }
+  .profile { flex-direction: column; }
+  form { max-width: 100%; }
+}
+/* ===== 8. Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .card:hover { transform: none; }
+}

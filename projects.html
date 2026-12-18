@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | [Your Name] CCCS 101 E-Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <a class="logo" href="index.html">[Your Name]</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <h1>Projects</h1>
+    <section id="computational-thinking">
+      <h2>Computational Thinking</h2>
+      <p>This section highlights my computational thinking artifacts, including flowcharts and pseudocode designed to solve problems step by step.</p>
+      <div class="grid">
+      <article class="card">
+        <h3>Academic Standing and Latin Honors Eligibility Flowchart</h3>
+        <p class="artifact-meta">CCCS 101 Lab Activity | Flowchart | Problem-Solving</p>
+        <figure>
+          <img src="assets/images/flowchart-1.png" alt="This flowchart models the process of determining a student's academic standing and Latin honors eligibility. It begins at the Start node and accepts five inputs: the student's name, general weighted average (GWA), total units, number of failing grades, and whether the student has a disciplinary violation. The first decision checks whether the GWA is greater than 3.00 or the student has at least one failing grade; if so, the student is classified as Disqualified / Non-Graduating and is not eligible for Latin honors, and the flow proceeds directly to the output. Otherwise, the second decision checks for a disciplinary violation. A student with a violation is classified as Regular Graduation if the GWA is 3.00 or lower, or as Disqualified / Non-Graduating if it is higher, and in both cases is not eligible for Latin honors. A student with a clean record is evaluated through a series of GWA range checks: 1.00 to 1.20 earns Summa Cum Laude, 1.21 to 1.45 earns Magna Cum Laude, and 1.46 to 1.75 earns Cum Laude, all of which are eligible for Latin honors. A GWA of 1.76 to 2.00 receives Academic Distinction, and 2.01 to 3.00 receives Regular Graduation, both without Latin honors eligibility, while any GWA outside these ranges is classified as Disqualified / Non-Graduating. All paths then converge on a single output step that displays the student's name, academic standing, and Latin honors eligibility, and the process ends at the End node." width="800" height="500">
+          <figcaption>Academic Standing and Latin Honors Eligibility Flowchart.</figcaption>
+        </figure>
+        <p><strong>What I did:</strong> A flowchart for determining a student's academic standing and Latin honors eligibility based on GWA, failing grades, and disciplinary record.</p>
+        <p><strong>What I learned:</strong> Creating this flowchart taught me how to break a process into clear, ordered decisions. I learned that the order of conditions matters, since checking disqualifications and violations before the GWA ranges prevents students from being wrongly given Latin honors. I also learned to use the proper flowchart symbols and to make all paths converge on a single output. Lastly, I realized that precise range boundaries are important, and that a flowchart can be translated directly into if-else code.</p>
+      </article>
+      <article class="card">
+        <h3>Baon and Expense Tracker</h3>
+        <p class="artifact-meta">CCCS 102 Final Project | Algorithm | List comprehension, pattern matching, string formatting</p>
+        <pre><code>START
+  PROGRAM BET (Baon and Expense Tracker)
+
+CONSTANTS
+    CSV_FILE = data/records.csv
+    LOG_FILE = data/activity_log.txt
+    ID format   = "TXN-" + 4 digits
+    DATE format = YYYY-MM-DD
+    CATEGORIES  = Food, Transportation, School Supplies, Personal Needs, Entertainment, Others
+    METHODS     = Cash, E-wallet, Bank Transfer
+
+FUNCTION clean_text(value)
+    REMOVE extra spaces from start, end, and between words
+    RETURN cleaned text
+
+FUNCTION ask_text(prompt)
+    LOOP
+        READ input, clean it
+        IF not empty THEN RETURN it
+        DISPLAY "This field cannot be empty."
+
+FUNCTION ask_amount(prompt)
+    LOOP
+        READ input
+        TRY convert to number
+            IF number <= 0 THEN DISPLAY error
+            ELSE RETURN number rounded to 2 decimals
+        IF conversion fails THEN DISPLAY "Please enter a valid number."
+
+FUNCTION ask_date()
+    LOOP
+        READ input, clean it
+        IF it does not match YYYY-MM-DD THEN DISPLAY error, REPEAT
+        TRY check it is a real calendar date
+            RETURN date
+        IF not real THEN DISPLAY error
+
+FUNCTION ask_choice(prompt, choices)
+    LOOP
+        READ input, clean it
+        IF it matches a choice (ignoring upper/lower case)
+            RETURN the official spelling of that choice
+        DISPLAY "Invalid choice" and list the choices
+
+FUNCTION next_id(records)
+    COLLECT numbers from all valid IDs in records
+    RETURN "TXN-" + (highest number + 1), padded to 4 digits
+
+FUNCTION log_event(action, details)
+    CREATE data folder if missing
+    OPEN log file in append mode
+    WRITE current timestamp + action + details
+
+FUNCTION load_records()
+    TRY
+        OPEN CSV file
+        IF required columns are missing THEN raise error
+        FOR EACH row
+            VALIDATE ID, date, type (ALLOWANCE/EXPENSE),
+                     amount > 0, and no duplicate ID
+            STORE row in records
+        RETURN records, "loaded"
+    IF file not found
+        DISPLAY message, RETURN empty records, "missing"
+    IF file is invalid or unreadable
+        DISPLAY error, RETURN empty records, "damaged"
+
+FUNCTION save_records(records)
+    CREATE data folder if missing
+    TRY
+        OPEN CSV file for writing
+        WRITE header row
+        WRITE every record
+        RETURN True
+    IF writing fails THEN DISPLAY error, RETURN False
+
+FUNCTION add_transaction(records)
+    ASK type (Allowance or Expense)
+    ASK date
+    IF type is Allowance
+        category = "Allowance"
+        ASK source of baon
+    ELSE
+        ASK category
+        ASK description
+    ASK amount
+    ASK payment method
+    GENERATE new ID
+    STORE new record
+    SAVE records
+    LOG "ADD"
+    DISPLAY success and the ID
+
+FUNCTION display_records(rows)
+    IF rows is empty THEN DISPLAY "No transactions found." and STOP
+    DISPLAY table header
+    FOR EACH row
+        DISPLAY number, ID, date, type, category, amount, description
+
+FUNCTION view_transactions(records)
+    DISPLAY all records using display_records
+
+FUNCTION search_transactions(records)
+    ASK keyword
+    matches = records where keyword appears in any field
+              (ignoring upper/lower case)
+    DISPLAY matches using display_records
+
+FUNCTION update_transaction(records)
+    ASK transaction ID
+    IF ID format is invalid THEN DISPLAY error and STOP
+    IF ID not in records THEN DISPLAY "not found" and STOP
+    COPY the record
+    FOR EACH of date, category (expenses only),
+        description, amount, method
+        ASK new value (Enter keeps the old one)
+        IF a value is entered
+            VALIDATE it; IF invalid THEN DISPLAY error and STOP
+            UPDATE the copy
+    REPLACE original with the copy
+    SAVE records
+    LOG "UPDATE"
+    DISPLAY success
+
+FUNCTION delete_transaction(records)
+    ASK transaction ID
+    IF invalid or not found THEN DISPLAY error and STOP
+    ASK confirmation (Y/N)
+    IF Y
+        REMOVE record
+        SAVE records
+        LOG "DELETE"
+        DISPLAY success
+    ELSE
+        DISPLAY "Deletion cancelled."
+
+FUNCTION show_summary(records)
+    total_allowance = sum of all ALLOWANCE amounts
+    total_expenses  = sum of all EXPENSE amounts
+    remaining       = total_allowance - total_expenses
+    average_expense = total_expenses / expense count (0 if none)
+    highest_expense = expense with the largest amount
+    category_totals = sum of expenses per category
+    DISPLAY all of the above
+    IF remaining < 0 THEN DISPLAY warning
+
+FUNCTION main()
+    records, status = load_records()
+    LOG "START"
+    LOOP forever
+        DISPLAY menu (1 to 6, 0 = Save and Exit)
+        READ choice
+        IF choice is 0
+            IF save_records succeeds
+                DISPLAY goodbye
+                LOG "EXIT"
+            STOP loop
+        ELSE IF choice is 1 to 6
+            RUN the matching function
+        ELSE
+            DISPLAY "Invalid choice."
+
+START: run main() when the file is run directly
+
+
+END</code></pre>
+        <p><strong>What I did:</strong> In my project BET, I wrote the function that gives each new transactions a unique ID like TXN-0001. It reads the existing IDs, find the highest number, and adds one.</p>
+        <p><strong>What I learned:</strong> I learned that using algorithms to solve problems can make tasks more efficient and less prone to errors.</p>
+      </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Louie P. Elisan. CCCS 101, BSCS-1B.</p>
+  </footer>
+</body>
+</html>
