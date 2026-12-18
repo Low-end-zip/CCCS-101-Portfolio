@@ -1,8 +1,8 @@
 # CCCS 101 E-Portfolio
 **Student:** Louie P. Elisan
 **Section:** BSCS-1B
-**GitHub repository:** https://github.com/low-end-zip/cccs101-portfolio
-**Live site:** https://low-end-zip.github.io/cccs101-portfolio/
+**GitHub repository:** https://github.com/low-end-zip/CCCS-101-Portfolio
+**Live site:** https://low-end-zip.github.io/CCCS-101-Portfolio/projects.html
 ## Pages
 - index.html: Home page with featured learning areas
 - about.html: Profile, program details, and skills
